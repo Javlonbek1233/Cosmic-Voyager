@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --color-bg: #020205;
+  --color-accent: #3b82f6;
+  --glass-surface: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: #ffffff;
+    overflow: hidden;
+    font-family: var(--font-sans);
+  }
+}
+
+/* Cosmic Background Elements */
+.nebula-purple {
+  background: radial-gradient(circle, rgba(147, 51, 234, 0.3) 0%, transparent 70%);
+  filter: blur(120px);
+}
+
+.nebula-blue {
+  background: radial-gradient(circle, rgba(30, 58, 138, 0.4) 0%, transparent 70%);
+  filter: blur(100px);
+}
+
+.black-hole-outer {
+  box-shadow: 0 0 60px rgba(255, 255, 255, 0.4);
+}
+
+/* Glass Components */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-card {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(40px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* HUD Effects */
+.scanlines {
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%),
+              linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+  opacity: 0.2;
+}
+
+@keyframes scanline-anim {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
+
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  animation: shimmer-effect 3s infinite;
+}
+
+@keyframes shimmer-effect {
+  100% { left: 200%; }
+}
+
+/* Star field refined */
+.stars {
+  background-image: 
+    radial-gradient(1px 1px at 20px 30px, white, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 100px 150px, white, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 300px 400px, white, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 500px 100px, white, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 700px 600px, white, rgba(0,0,0,0));
+  background-size: 550px 550px;
+}
+

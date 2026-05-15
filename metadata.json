@@ -1,0 +1,6 @@
+{
+  "name": "Cosmic Voyager",
+  "description": "An immersive cosmic exploration experience featuring massive celestial objects, realistic nebulae, and interactive interstellar navigation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
